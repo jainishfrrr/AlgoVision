@@ -1,153 +1,345 @@
-# AlgoVision
+# AlgoVision — Interactive Algorithm Visualizer
 
 **See Algorithms. Understand Intelligence.**
 
-An interactive website that shows how algorithms work, one step at a time. It covers 36 algorithms across sorting, searching, graphs, dynamic programming, greedy methods, AI problems and classical ciphers. They are written in C++17, compiled to WebAssembly, and drawn by plain JavaScript with no framework.
+An interactive algorithm visualization platform that demonstrates how algorithms work, one step at a time. Explore 36 algorithms across sorting, searching, graph traversal, dynamic programming, greedy methods, AI problems and classical cryptography.
+
+Built using **C++17, WebAssembly, JavaScript, HTML5 and CSS3**, AlgoVision transforms complex algorithmic concepts into interactive visual experiences.
+
+<p align="center">
+
+  **[🚀 Live Demo](https://jainishfrrr.github.io/LearnAlgo/)** · **[📂 GitHub Repository](https://github.com/jainishfrrr/LearnAlgo)**
+
+</p>
+
+---
 
 ## Screenshots
 
-| Landing | Sorting |
-|---|---|
-| ![Landing page](docs/screenshots/landing.png) | ![Quick Sort](docs/screenshots/sorting.png) |
+| Landing Page | Sorting Visualization |
+|:---:|:---:|
+| ![Landing Page](docs/screenshots/landing.png) | ![Sorting](docs/screenshots/sorting.png) |
 
-| Path finding | Mobile |
-|---|---|
-| ![Dijkstra on a maze](docs/screenshots/graph.png) | ![BFS on a phone](docs/screenshots/mobile.png) |
+| Graph Algorithms | Mobile Interface |
+|:---:|:---:|
+| ![Graph](docs/screenshots/graph.png) | ![Mobile](docs/screenshots/mobile.png) |
 
-| Dynamic programming | AI problem |
-|---|---|
-| ![0/1 Knapsack](docs/screenshots/dp.png) | ![Missionaries and Cannibals](docs/screenshots/ai.png) |
+| Dynamic Programming | AI Problems |
+|:---:|:---:|
+| ![DP](docs/screenshots/dp.png) | ![AI](docs/screenshots/ai.png) |
 
-| Cipher | Dashboard |
-|---|---|
-| ![Playfair cipher](docs/screenshots/cipher.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+| Cryptography | Dashboard |
+|:---:|:---:|
+| ![Cipher](docs/screenshots/cipher.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+
+---
 
 ## Features
 
-- Play, pause, resume, reset, step forward, step backward and a speed slider
-- Custom or random arrays (up to 100 values), with comparison, swap and engine-time counters
-- Grid editor with walls, weights, start and destination, plus a random maze generator
-- Pseudocode that highlights the line being run, with complexity and use-case notes
-- Dashboard with search, category filters, recent history and learning progress
-- Black-and-white design with light and dark modes, keyboard controls and a responsive layout
+- **Interactive Playback:** Play, pause, resume, reset, step forward and backward.
+- **Playback Speed Control:** Adjust animation speed using a dedicated slider.
+- **Custom Inputs:** Create custom arrays or generate random values.
+- **Graph Editor:** Add walls, weights, start and destination nodes.
+- **Maze Generation:** Generate random mazes for pathfinding demonstrations.
+- **Pseudocode Visualization:** Highlight the currently executing algorithm line.
+- **Complexity Analysis:** View time complexity, space complexity and use-case information.
+- **Performance Counters:** Track comparisons, swaps and engine execution time.
+- **Learning Dashboard:** Search algorithms, filter categories and view recent activity.
+- **Responsive Interface:** Optimized layouts for desktop and mobile devices.
+- **Theme Support:** Switch between light and dark modes.
 
-## Supported algorithms
+---
+
+## Supported Algorithms — 36 Total
 
 | Category | Algorithms |
 |---|---|
-| Sorting | Bubble, Selection, Insertion, Merge, Quick, Heap |
-| Searching | Linear, Binary |
-| Graph | BFS, DFS, Dijkstra, A* (Manhattan heuristic) |
-| Dynamic programming | Fibonacci, 0/1 Knapsack, Longest Common Subsequence, Coin Change, Matrix Chain Multiplication |
-| Greedy | Activity Selection, Fractional Knapsack, Job Sequencing, Huffman Coding, Kruskal |
-| AI problems | Monkey and Banana, Missionaries and Cannibals, Water Jug, 8 Puzzle (A*), N Queens, Tower of Hanoi |
-| Ciphers | Caesar, Atbash, Monoalphabetic Substitution, Vigenère, Playfair, Hill (2×2), Rail Fence, Columnar Transposition |
+| Sorting (6) | Bubble, Selection, Insertion, Merge, Quick, Heap |
+| Searching (2) | Linear, Binary |
+| Graph (4) | BFS, DFS, Dijkstra, A* |
+| Dynamic Programming (5) | Fibonacci, 0/1 Knapsack, LCS, Coin Change, Matrix Chain Multiplication |
+| Greedy (5) | Activity Selection, Fractional Knapsack, Job Sequencing, Huffman Coding, Kruskal |
+| AI Problems (6) | Monkey and Banana, Missionaries and Cannibals, Water Jug, 8 Puzzle, N Queens, Tower of Hanoi |
+| Cryptography (8) | Caesar, Atbash, Monoalphabetic Substitution, Vigenère, Playfair, Hill, Rail Fence, Columnar Transposition |
 
-The ciphers are for learning only. None of them is secure enough to protect real data.
+**Note:** Classical ciphers are included for educational purposes only. They are not secure enough for protecting real-world data.
 
-## Technology stack
+---
 
-HTML5, CSS3, JavaScript (ES2020), C++17, WebAssembly, Emscripten. There are no runtime dependencies.
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive interface |
+| JavaScript (ES2020) | UI, visualization and playback |
+| C++17 | Algorithm implementations |
+| WebAssembly | Browser-based execution of C++ |
+| Emscripten | Compiling C++ into WebAssembly |
+
+**No frontend frameworks and no runtime dependencies.**
+
+---
 
 ## Architecture
 
+AlgoVision uses a hybrid architecture where C++ executes algorithms and JavaScript handles their visual representation.
+
+```text
+       USER INTERFACE
+          (HTML/CSS)
+              |
+              v
+       JavaScript Layer
+       (js/)
+              |
+              v
+        Engine Bridge
+       (engine.js)
+              |
+              v
+         WebAssembly
+              |
+              v
+         C++ Engine
+          (cpp/)
+              |
+              v
+       Algorithm Execution
+              |
+              v
+       Event Recording
+              |
+              v
+       JSON Event Stream
+              |
+              v
+       Visualization Player
+              |
+              v
+        Animated Output
 ```
- UI (js/)  ──values or grid──▶  engine.js  ──cwrap──▶  cpp/main.cpp
-    ▲                                                      │
-    └────── Player steps through events ◀──── JSON ◀── algorithm + Recorder
-```
 
-The dynamic programming, greedy, AI and cipher modules send their events as small tables ("panels"), so one page (`js/visualizers/problem.js`) draws all 24 of them. To add another, write one C++ function, register it in `cpp/common/problems.cpp` and describe it in `js/problems.js`.
+### How it works
 
-A C++ algorithm runs to completion and records a list of events (`type`, `indices`, `array`, `sorted`, pseudocode `line`, counters, `message`). The browser then replays that list. Stepping backward is therefore just moving to an earlier event, and only one animation timer exists at a time.
+1. The user selects an algorithm and provides input.
+2. JavaScript passes the input to the WebAssembly engine.
+3. The C++ algorithm executes and records visualization events.
+4. Events are returned to JavaScript as structured data.
+5. The visualization player replays the events step by step.
+6. Users can move forward, backward, pause or adjust playback speed.
 
-**Engine time** is measured in a separate pass with event recording switched off, averaged over many runs. It excludes animation. Browser timers are coarse, so treat it as approximate.
+The event-based architecture makes backward playback possible without executing the algorithm again.
 
-## Folder structure
+### Reusable Visualization System
 
-```
-algovision/
+Dynamic programming, greedy, AI and cryptography modules use reusable visualization panels.
+
+To add another problem:
+
+1. Implement its C++ function.
+2. Register it in `cpp/common/problems.cpp`.
+3. Add its description and input configuration in `js/problems.js`.
+
+---
+
+## Project Structure
+
+```text
+AlgoVision/
+│
 ├── index.html
-├── css/styles.css
+│
+├── css/
+│   └── styles.css
+│
 ├── js/
-│   ├── app.js            routing, theme, shortcuts
-│   ├── data.js           sorting, searching and graph descriptions
-│   ├── problems.js       DP, greedy, AI and cipher descriptions and inputs
-│   ├── engine.js         WebAssembly bridge
-│   ├── player.js         playback controller
-│   ├── ui.js             shared components
-│   ├── pages.js          landing and dashboard
-│   └── visualizers/      array.js, graph.js, problem.js
+│   ├── app.js
+│   ├── data.js
+│   ├── problems.js
+│   ├── engine.js
+│   ├── player.js
+│   ├── ui.js
+│   ├── pages.js
+│   └── visualizers/
+│       ├── array.js
+│       ├── graph.js
+│       └── problem.js
+│
 ├── cpp/
-│   ├── common/           event recorder
-│   ├── sorting/  searching/  graph/
-│   ├── dp/  greedy/  ai/  crypto/
-│   ├── tests/            native C++ tests
-│   ├── algorithms.h  problems.h
-│   └── main.cpp          exported functions and input validation
-├── wasm/                 build.sh and the compiled algovision.js
-├── tests/e2e.py          browser tests
-├── docs/screenshots/
-└── Makefile
+│   ├── common/
+│   ├── sorting/
+│   ├── searching/
+│   ├── graph/
+│   ├── dp/
+│   ├── greedy/
+│   ├── ai/
+│   ├── crypto/
+│   ├── tests/
+│   ├── algorithms.h
+│   ├── problems.h
+│   └── main.cpp
+│
+├── wasm/
+│   ├── algovision.js
+│   └── build.sh
+│
+├── tests/
+│   └── e2e.py
+│
+├── docs/
+│   └── screenshots/
+│
+├── Makefile
+├── LICENSE
+└── README.md
 ```
 
-## Run it
+---
 
-The compiled engine is included, so no build step is needed. Open `index.html`, or serve the folder:
+## Getting Started
+
+### Prerequisites
+
+- Python 3 installed (for the local development server).
+- A modern web browser.
+- Git (optional).
+
+### 1. Clone the repository
 
 ```bash
-python3 -m http.server 8000     # then visit http://localhost:8000
+git clone https://github.com/jainishfrrr/LearnAlgo.git
 ```
 
-On Windows, use `python` instead of `python3`.
+### 2. Enter the project directory
 
-## Rebuild the C++ engine
+```bash
+cd LearnAlgo
+```
 
-Install Emscripten with the official SDK:
+### 3. Start the local server
+
+**Windows:**
+
+```powershell
+python -m http.server 8000
+```
+
+**Linux / macOS:**
+
+```bash
+python3 -m http.server 8000
+```
+
+### 4. Open in your browser
+
+```text
+http://localhost:8000
+```
+
+The compiled WebAssembly engine is already included in the repository. No separate compilation is required to run the application.
+
+---
+
+## Rebuilding the WebAssembly Engine
+
+To modify the C++ algorithms and rebuild the engine, install the official Emscripten SDK.
 
 ```bash
 git clone https://github.com/emscripten-core/emsdk.git
 cd emsdk
-./emsdk install latest
-./emsdk activate latest
-source ./emsdk_env.sh
-cd ..
 ```
 
-On Windows, run `emsdk.bat install latest`, `emsdk.bat activate latest` and `emsdk_env.bat`, then run the build script from Git Bash or WSL.
+Install and activate Emscripten:
 
-Compile:
+```bash
+./emsdk install latest
+./emsdk activate latest
+```
+
+Activate the environment and return to the project directory.
+
+**Windows:** Use `emsdk.bat` and `emsdk_env.bat` from the SDK directory.
+
+Compile the engine:
 
 ```bash
 ./wasm/build.sh
 ```
 
-The included build was made with Emscripten 3.1.6. The WebAssembly is embedded in `wasm/algovision.js`, which is why opening the file directly works. Rebuild after changing anything in `cpp/`.
+The generated WebAssembly JavaScript loader is included in `wasm/algovision.js`.
 
-## Tests
+---
+
+## Testing
+
+### C++ Unit Tests
+
+Requires a compatible C++ compiler such as GCC or Clang.
 
 ```bash
-make test                                   # C++ tests (needs g++ or clang++)
-
-pip install playwright                      # browser tests
-playwright install chromium
-python3 tests/e2e.py
+make test
 ```
 
-The C++ tests cover empty, single, reversed, duplicate and random inputs, check that A* and Dijkstra agree on path cost, compare DP, greedy and AI results with known textbook answers, and confirm that each cipher decrypts what it encrypts. The browser tests run at 1280, 768 and 375 px in Chromium. Firefox and Safari have not been tested.
+### Browser End-to-End Tests
 
-## Publish with GitHub Pages
+Install Playwright:
 
-Push the folder to a repository, then choose **Settings → Pages → Deploy from a branch → main / root**. Replace `YOUR_USERNAME` in the footer link in `js/pages.js`.
+```bash
+pip install playwright
+playwright install chromium
+```
 
-## Future improvements
+Run the browser tests:
 
-- Side-by-side comparison of two algorithms
-- Generate events on demand for much larger inputs
-- Diagonal movement with a matching A* heuristic
-- Shareable links that encode the input
-- Continuous integration for the tests
+```bash
+python tests/e2e.py
+```
+
+The browser tests cover desktop, tablet and mobile viewport sizes.
+
+---
+
+## Deployment
+
+AlgoVision is deployed using **GitHub Pages**.
+
+**Live Website:**  
+https://jainishfrrr.github.io/LearnAlgo/
+
+To deploy your own version:
+
+1. Push the project to a GitHub repository.
+2. Open repository Settings.
+3. Navigate to Pages.
+4. Select `Deploy from a branch`.
+5. Select `main` and `/ (root)`.
+6. Save and wait for deployment.
+
+---
+
+## Future Improvements
+
+- Side-by-side comparison of two algorithms.
+- Generate visualization events on demand for larger inputs.
+- Diagonal movement with a matching A* heuristic.
+- Shareable links that encode algorithm inputs.
+- Continuous integration for automated testing.
+
+---
 
 ## License
 
-[MIT](LICENSE)
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+## Developer
+
+**Developed by Jainish**
+
+Computer Engineering Student | Developer | Problem Solver
+
+[GitHub Profile](https://github.com/jainishfrrr)
+
+**AlgoVision — See Algorithms. Understand Intelligence.**
