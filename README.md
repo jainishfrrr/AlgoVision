@@ -6,31 +6,31 @@ An interactive algorithm visualization platform that demonstrates how algorithms
 
 Built using **C++17, WebAssembly, JavaScript, HTML5 and CSS3**, AlgoVision transforms complex algorithmic concepts into interactive visual experiences.
 
-<p align="center">
+\<p align="center">
 
-  **[🚀 Live Demo](https://jainishfrrr.github.io/LearnAlgo/)** · **[📂 GitHub Repository](https://github.com/jainishfrrr/LearnAlgo)**
+[**🚀 Live Demo**](https://jainishfrrr.github.io/AlgoVision/) · [**📂 GitHub Repository**](https://github.com/jainishfrrr/LearnAlgo)
 
-</p>
+\</p>
 
 ---
 
 ## Screenshots
 
 | Landing Page | Sorting Visualization |
-|:---:|:---:|
-| ![Landing Page](docs/screenshots/landing.png) | ![Sorting](docs/screenshots/sorting.png) |
+| :----------: | :-------------------: |
+|              |                       |
 
 | Graph Algorithms | Mobile Interface |
-|:---:|:---:|
-| ![Graph](docs/screenshots/graph.png) | ![Mobile](docs/screenshots/mobile.png) |
+| :--------------: | :--------------: |
+|                  |                  |
 
 | Dynamic Programming | AI Problems |
-|:---:|:---:|
-| ![DP](docs/screenshots/dp.png) | ![AI](docs/screenshots/ai.png) |
+| :-----------------: | :---------: |
+|                     |             |
 
 | Cryptography | Dashboard |
-|:---:|:---:|
-| ![Cipher](docs/screenshots/cipher.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+| :----------: | :-------: |
+|              |           |
 
 ---
 
@@ -52,15 +52,15 @@ Built using **C++17, WebAssembly, JavaScript, HTML5 and CSS3**, AlgoVision trans
 
 ## Supported Algorithms — 36 Total
 
-| Category | Algorithms |
-|---|---|
-| Sorting (6) | Bubble, Selection, Insertion, Merge, Quick, Heap |
-| Searching (2) | Linear, Binary |
-| Graph (4) | BFS, DFS, Dijkstra, A* |
-| Dynamic Programming (5) | Fibonacci, 0/1 Knapsack, LCS, Coin Change, Matrix Chain Multiplication |
-| Greedy (5) | Activity Selection, Fractional Knapsack, Job Sequencing, Huffman Coding, Kruskal |
-| AI Problems (6) | Monkey and Banana, Missionaries and Cannibals, Water Jug, 8 Puzzle, N Queens, Tower of Hanoi |
-| Cryptography (8) | Caesar, Atbash, Monoalphabetic Substitution, Vigenère, Playfair, Hill, Rail Fence, Columnar Transposition |
+| Category                | Algorithms                                                                                                |
+| ----------------------- | --------------------------------------------------------------------------------------------------------- |
+| Sorting (6)             | Bubble, Selection, Insertion, Merge, Quick, Heap                                                          |
+| Searching (2)           | Linear, Binary                                                                                            |
+| Graph (4)               | BFS, DFS, Dijkstra, A\*                                                                                   |
+| Dynamic Programming (5) | Fibonacci, 0/1 Knapsack, LCS, Coin Change, Matrix Chain Multiplication                                    |
+| Greedy (5)              | Activity Selection, Fractional Knapsack, Job Sequencing, Huffman Coding, Kruskal                          |
+| AI Problems (6)         | Monkey and Banana, Missionaries and Cannibals, Water Jug, 8 Puzzle, N Queens, Tower of Hanoi              |
+| Cryptography (8)        | Caesar, Atbash, Monoalphabetic Substitution, Vigenère, Playfair, Hill, Rail Fence, Columnar Transposition |
 
 **Note:** Classical ciphers are included for educational purposes only. They are not secure enough for protecting real-world data.
 
@@ -68,14 +68,14 @@ Built using **C++17, WebAssembly, JavaScript, HTML5 and CSS3**, AlgoVision trans
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Application structure |
-| CSS3 | Styling and responsive interface |
-| JavaScript (ES2020) | UI, visualization and playback |
-| C++17 | Algorithm implementations |
-| WebAssembly | Browser-based execution of C++ |
-| Emscripten | Compiling C++ into WebAssembly |
+| Technology          | Purpose                          |
+| ------------------- | -------------------------------- |
+| HTML5               | Application structure            |
+| CSS3                | Styling and responsive interface |
+| JavaScript (ES2020) | UI, visualization and playback   |
+| C++17               | Algorithm implementations        |
+| WebAssembly         | Browser-based execution of C++   |
+| Emscripten          | Compiling C++ into WebAssembly   |
 
 **No frontend frameworks and no runtime dependencies.**
 
@@ -304,8 +304,8 @@ The browser tests cover desktop, tablet and mobile viewport sizes.
 
 AlgoVision is deployed using **GitHub Pages**.
 
-**Live Website:**  
-https://jainishfrrr.github.io/LearnAlgo/
+**Live Website:**
+[https://jainishfrrr.github.io/AlgoVision/](https://jainishfrrr.github.io/AlgoVision/)
 
 To deploy your own version:
 
@@ -322,7 +322,7 @@ To deploy your own version:
 
 - Side-by-side comparison of two algorithms.
 - Generate visualization events on demand for larger inputs.
-- Diagonal movement with a matching A* heuristic.
+- Diagonal movement with a matching A\* heuristic.
 - Shareable links that encode algorithm inputs.
 - Continuous integration for automated testing.
 
