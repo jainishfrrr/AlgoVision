@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AlgoVision: watch sorting, searching, graph, dynamic programming, greedy, AI and cipher algorithms run step by step, powered by C++ and WebAssembly.">
+  <title>AlgoVision — See Algorithms. Understand Intelligence.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4' height='9' rx='1' fill='%23000'/%3E%3Crect x='10' y='7' width='4' height='14' rx='1' fill='%23555'/%3E%3Crect x='17' y='3' width='4' height='18' rx='1' fill='%23000'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="logo" href="#/">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1" fill="currentColor"/><rect x="10" y="7" width="4" height="14" rx="1" fill="currentColor"/><rect x="17" y="3" width="4" height="18" rx="1" fill="currentColor"/></svg>
+      <span>Algo<b>Vision</b></span>
+    </a>
+    <button id="menu-btn" class="btn icon" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#/dashboard">Dashboard</a>
+      <a href="#/algo/bubble">Sorting</a>
+      <a href="#/algo/linear">Searching</a>
+      <a href="#/algo/bfs">Graphs</a>
+      <a href="#/algo/fib">DP</a>
+      <a href="#/algo/activity">Greedy</a>
+      <a href="#/algo/monkey">AI</a>
+      <a href="#/algo/caesar">Ciphers</a>
+    </nav>
+    <button id="theme-btn" class="btn icon" aria-label="Toggle dark or light mode" title="Toggle dark or light mode">◐</button>
+  </header>
+  <div id="loader" class="loader" role="status"><span class="spinner"></span> Loading the C++ engine…</div>
+  <main id="main" tabindex="-1"></main>
+  <noscript><p class="loader">AlgoVision needs JavaScript.</p></noscript>
+  <script src="wasm/algovision.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/problems.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/visualizers/array.js"></script>
+  <script src="js/visualizers/graph.js"></script>
+  <script src="js/visualizers/problem.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

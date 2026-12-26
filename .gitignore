@@ -1,0 +1,18 @@
+build/
+__pycache__/
+*.o
+.DS_Store
+.vscode/
+emsdk/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python testing cache
+.pytest_cache/
+*.pyc
+
+# Node dependencies
+node_modules/
